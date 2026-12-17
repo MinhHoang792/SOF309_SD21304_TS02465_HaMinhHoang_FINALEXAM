@@ -45,8 +45,12 @@ public class ServiceServlet extends HttpServlet {
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         // Seeded Bug #2: Thiếu kiểm tra isAuthenticated(req) trong doPost()
-        req.setCharacterEncoding("UTF-8");
-        resp.setCharacterEncoding("UTF-8");
+req.setCharacterEncoding("UTF-8");
+
+if (!isAuthenticated(req)) {
+    resp.sendRedirect(req.getContextPath() + "/login");
+    return;
+}
 
         String action = req.getParameter("action");
         try {

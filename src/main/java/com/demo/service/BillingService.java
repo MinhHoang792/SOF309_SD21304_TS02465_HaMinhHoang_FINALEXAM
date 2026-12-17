@@ -45,7 +45,7 @@ public class BillingService {
             switch (code) {
                 case "BHYT20":
                     // Seeded Bug #1: Kiểm tra ngưỡng trên subtotal thay vì afterBulk
-                    if (subtotal >= MIN_AFTER_BULK_FOR_BHYT20) {
+                    if (afterBulk >= MIN_AFTER_BULK_FOR_BHYT20) {
                         insuranceDiscount = Math.min(afterBulk * 0.20, MAX_BHYT20_DISCOUNT);
                     }
                     break;

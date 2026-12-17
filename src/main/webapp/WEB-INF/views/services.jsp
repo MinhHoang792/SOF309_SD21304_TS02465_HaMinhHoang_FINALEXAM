@@ -49,8 +49,8 @@
         <h2 style="margin-top:0;font-size:18px;">Thông tin Dịch vụ Khám</h2>
         <form id="service-form" method="post" action="${pageContext.request.contextPath}/services">
             <input type="hidden" name="action" value="save"/>
-            <!-- Seeded Bug #3: đặt name="serviceId" trong khi ServiceServlet.doPost() đọc req.getParameter("id") -->
-            <input type="hidden" id="service-id" name="serviceId" value=""/>
+           <!-- Fixed Bug #3: đồng bộ name="id" với ServiceServlet -->
+             <input type="hidden" id="service-id" name="id" value=""/>
             <div class="grid">
                 <div>
                     <label for="code">Mã dịch vụ</label>
